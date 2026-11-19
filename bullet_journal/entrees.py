@@ -1,7 +1,6 @@
 import uuid
 from datetime import date, datetime, time
-from bullet_journal.exceptions import NomVideErreur
-
+from bullet_journal.exceptions import NomVideErreur, TransitionInterditeErreur
 class Entree:
   
     #nom et description sont des textes donc str
@@ -29,7 +28,16 @@ class Tache(Entree):
         self.etat: str = "à faire"
       
     def terminer(self) -> None:
+        #on peut pas terminer une tache qui a ete abandonnee
+        if self.etat == "abandonnée":
+            raise TransitionInterditeErreur("impossible de terminer une tache abandonnee")
         self.etat = "terminée"
+
+    def abandonner(self) -> None:
+        #une tache deja terminee na pas besoin detre abandonnee
+        if self.etat == "terminée":
+            raise TransitionInterditeErreur("impossible dabandonner une tache terminee")
+        self.etat = "abandonnée"
       
 class Evenement(Entree):
   
