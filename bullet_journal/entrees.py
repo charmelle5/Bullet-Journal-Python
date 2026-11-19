@@ -1,6 +1,6 @@
 import uuid
 from datetime import date, datetime, time
-from bullet_journal.exceptions import NomVideErreur, TransitionInterditeErreur
+from bullet_journal.exceptions import NomVideErreur, TransitionInterditeErreur, DateInvalideErreur
 class Entree:
   
     #nom et description sont des textes donc str
@@ -38,6 +38,25 @@ class Tache(Entree):
         if self.etat == "terminée":
             raise TransitionInterditeErreur("impossible dabandonner une tache terminee")
         self.etat = "abandonnée"
+        
+    def migrer(self, nouvelle_date: date) -> "Tache":
+        #on migre seulement une tache qui est encore a faire
+        if self.etat != "à faire":
+            raise TransitionInterditeErreur("on peut migrer que une tache a faire")
+        if nouvelle_date <= self.date_prevue:
+            raise DateInvalideErreur("la nouvelle date doit etre apres la date prevue")
+        self.etat = "migrée"
+        #on cree une nouvelle tache pour le nouveau jour, elle aura un nouvel id
+        return Tache(self.nom, self.description, nouvelle_date)
+
+    def planifier(self, date_future: date) -> None:
+        #pareil on planifie seulement une tache a faire
+        if self.etat != "à faire":
+            raise TransitionInterditeErreur("on peut planifier que une tache a faire")
+        if date_future <= self.date_prevue:
+            raise DateInvalideErreur("la date doit etre dans le futur")
+        self.etat = "planifiée"
+        self.date_prevue = date_future
       
 class Evenement(Entree):
   
