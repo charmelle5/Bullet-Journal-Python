@@ -1,11 +1,15 @@
 import uuid
 from datetime import date, datetime, time
+from bullet_journal.exceptions import NomVideErreur
 
 class Entree:
   
     #nom et description sont des textes donc str
     #date prevue peut etre vide
     def __init__(self, nom: str, description: str, date_prevue= None) -> None:
+    #si le nom est vide ou que des espaces on leve une erreur
+        if nom.strip() == "":
+            raise NomVideErreur("le nom ne peut pas etre vide")
         #on precise les types 
         self.id: str = str(uuid.uuid4())
         self.nom: str = nom
