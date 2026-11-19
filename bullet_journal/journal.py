@@ -24,9 +24,10 @@ class Journal:
             raise EntreeIntrouvableErreur(f"Impossible de supprimer : ID inconnu {entree_id}")
         del self.entrees[entree_id]
 
-    def lister_taches(self) -> List[Tache]:
-        """Retourne la liste des tâches qui sont actuellement'à faire'."""
-        return [
-            entree for entree in self.entrees.values()
-            if isinstance(entree, Tache) and entree.etat == "à faire"
-        ]
+    def lister_taches_actives(self) -> List[Tache]:
+        """Retourne la liste des tâches qui sont actuellement à l'état 'à faire'."""
+        taches_actives = []
+        for entree in self.entrees.values():
+            if isinstance(entree, Tache) and entree.etat == "à faire":
+                taches_actives.append(entree)
+        return taches_actives

@@ -29,7 +29,7 @@ class Tache(Entree):
       
 class Evenement(Entree):
   
-    def __init__(self, nom: str, description: str, date_prevue=None, heure=Non
+    def __init__(self, nom: str, description: str, date_prevue=None, heure=None) -> None:
         #pareil que class tache on appelle super()
         super().__init__(nom, description, date_prevue)
         self.heure = heure
