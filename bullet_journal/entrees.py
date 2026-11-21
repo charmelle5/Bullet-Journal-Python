@@ -18,6 +18,14 @@ class Entree:
         else:
             self.date_prevue: date = date_prevue
         self.date_creation: datetime = datetime.now()
+
+    def symbole(self) -> str:
+        #chaque classe fille va redefinir cette methode avec son propre symbole
+        return "?"
+
+    def afficher(self) -> str:
+        #marche pour toutes les entrees grace a symbole()
+        return f"{self.symbole()} {self.nom} : {self.description}"
       
 class Tache(Entree):
   
@@ -57,6 +65,17 @@ class Tache(Entree):
             raise DateInvalideErreur("la date doit etre dans le futur")
         self.etat = "planifiée"
         self.date_prevue = date_future
+        
+    def symbole(self) -> str:
+        #le symbole depend de l'etat de la tache
+        symboles = {
+            "à faire": "•",
+            "terminée": "×",
+            "migrée": ">",
+            "planifiée": "<",
+            "abandonnée": "~",
+        }
+        return symboles[self.etat]
       
 class Evenement(Entree):
   
@@ -64,6 +83,10 @@ class Evenement(Entree):
         #pareil que class tache on appelle super()
         super().__init__(nom, description, date_prevue)
         self.heure = heure
+
+    def symbole(self) -> str:
+        return "○"
   
 class Note(Entree):
-    pass #comme on rajoute rien on a juste a mettre pass
+    def symbole(self) -> str:
+        return "–"
