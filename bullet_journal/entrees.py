@@ -18,6 +18,19 @@ class Entree:
         else:
             self.date_prevue: date = date_prevue
         self.date_creation: datetime = datetime.now()
+        #signifiants possibles sont * (priorite) et ! (idee)
+        self.signifiants: set[str] = set()
+
+    def ajouter_signifiant(self, signifiant: str) -> None:
+        #on accepte que * et !
+        if signifiant not in ("*", "!"):
+            raise ValueError("signifiant inconnu, il faut * ou !")
+        self.signifiants.add(signifiant)
+
+    def retirer_signifiant(self, signifiant: str) -> None:
+        #discard ne crash pas si le signifiant n'y est pas
+        self.signifiants.discard(signifiant)
+
 
     def symbole(self) -> str:
         #chaque classe fille va redefinir cette methode avec son propre symbole
@@ -25,7 +38,11 @@ class Entree:
 
     def afficher(self) -> str:
         #marche pour toutes les entrees grace a symbole()
-        return f"{self.symbole()} {self.nom} : {self.description}"
+        #sorted pour que * et ! soient toujours dans le meme ordre
+        signes = "".join(sorted(self.signifiants))
+        if signes != "":
+            signes = signes + " "
+        return f"{signes}{self.symbole()} {self.nom} : {self.description}"
       
 class Tache(Entree):
   
