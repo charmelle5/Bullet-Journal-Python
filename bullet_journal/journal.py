@@ -1,7 +1,14 @@
+import logging
 from datetime import date
 from typing import List
+
 from bullet_journal.entrees import Entree, Tache
-from bullet_journal.exceptions import EntreeIntrouvableErreur, TransitionInterditeErreur
+from bullet_journal.exceptions import (
+EntreeIntrouvableErreur,
+TransitionInterditeErreur,
+)
+
+logger = logging.getLogger(__name__)
 
 class Journal:
     def __init__(self) -> None:
