@@ -5,7 +5,7 @@ from bullet_journal.exceptions import EntreeIntrouvableErreur
 # 1. On initialise le journal
 mon_journal = Journal()
 
-# 2. On crée des entrées (grâce aux classes de ta collègue)
+# 2. On crée des entrées 
 tache1 = Tache("Examen maths", "Réviser Proba")
 tache2 = Tache("Finir oral", "Faire Powerpoint")
 note1 = Note("Idée", "Faire un gâteau")
