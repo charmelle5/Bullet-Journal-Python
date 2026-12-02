@@ -1,4 +1,5 @@
 import logging
+import os
 
 def configurer_logs() -> None:
     #on crée deux fichiers un pour historique complet et un pour les erreurs
