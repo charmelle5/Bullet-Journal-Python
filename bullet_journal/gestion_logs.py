@@ -2,7 +2,7 @@ import logging
 import os
 
 def configurer_logs(dossier: str ="logs") -> None:
-    #creer dossier logs s'il existe pas sinon true
+    #creer dossier logs s'il existe pas encore
     os.makedirs(dossier, exist_ok=True)
     
     #on crée deux fichiers un pour historique complet et un pour les erreurs
@@ -15,7 +15,7 @@ def configurer_logs(dossier: str ="logs") -> None:
 
     #on fait le fichier qui enregistre que les grosses erreurs
     #mtn dans dossier logs
-    fichier_erreurs = logging.FileHandler(dossier + "/erreurs.log"))
+    fichier_erreurs = logging.FileHandler(dossier + "/erreurs.log")
     fichier_erreurs.setLevel(logging.ERROR)
 
     #on choisit comment on affiche le texte
