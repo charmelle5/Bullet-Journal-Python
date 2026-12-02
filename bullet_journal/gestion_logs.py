@@ -13,7 +13,7 @@ def configurer_logs(dossier: str ="logs") -> None:
 
     # si les fichiers sont deja branches on les rajoute pas
     for handler in journal.handlers:
-        if isinstance(handler, logging.FileHandler):
+        if isinstance(handler, logging.FileHandler and handler.baseFilename == os.path.abspath(chemin_debug)):
             return
 
     #on fait le fichier qui enregistre tout
