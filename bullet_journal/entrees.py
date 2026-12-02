@@ -1,6 +1,14 @@
 import uuid
+import logging
 from datetime import date, datetime, time
-from bullet_journal.exceptions import NomVideErreur, TransitionInterditeErreur, DateInvalideErreur
+
+from bullet_journal.exceptions import (
+NomVideErreur, 
+TransitionInterditeErreur,
+DateInvalideErreur,
+)
+
+logger = logging.getLogger(__name__)
 class Entree:
   
     #nom et description sont des textes donc str
