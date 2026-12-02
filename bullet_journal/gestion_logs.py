@@ -21,7 +21,8 @@ def configurer_logs(dossier: str ="logs") -> None:
     fichier_debug.setLevel(logging.DEBUG)
 
     #on fait le fichier qui enregistre que les grosses erreurs
-    fichier_erreurs = logging.FileHandler("erreurs.log")
+    #mtn dans dossier logs
+    fichier_erreurs = logging.FileHandler(os.path.join(dossier, "erreurs.log"))
     fichier_erreurs.setLevel(logging.ERROR)
 
     #on choisit comment on affiche le texte
