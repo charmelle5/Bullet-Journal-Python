@@ -8,6 +8,8 @@ def configurer_logs(dossier: str ="logs") -> None:
     #on crée deux fichiers un pour historique complet et un pour les erreurs
     journal = logging.getLogger()
     journal.setLevel(logging.DEBUG)
+    #chemin vers debug
+    chemin_debug = os.path.join(dossier, "debug.log")
 
     # si les fichiers sont deja branches on les rajoute pas
     for handler in journal.handlers:
