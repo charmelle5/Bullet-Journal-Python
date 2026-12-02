@@ -1,7 +1,10 @@
 import logging
 import os
 
-def configurer_logs() -> None:
+def configurer_logs(dossier: str ="logs") -> None:
+    #creer dossier logs s'il existe pas sinon true
+    os.makedirs(dossier, exist_ok=True)
+    
     #on crée deux fichiers un pour historique complet et un pour les erreurs
     journal = logging.getLogger()
     journal.setLevel(logging.DEBUG)
