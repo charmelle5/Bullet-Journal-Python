@@ -1,1 +1,28 @@
+import logging
 
+def configurer_logs() -> None:
+    #on crée deux fichiers un pour historique complet et un pour les erreurs
+    journal = logging.getLogger()
+    journal.setLevel(logging.DEBUG)
+
+    # si les fichiers sont deja branches on les rajoute pas
+    for handler in journal.handlers:
+        if isinstance(handler, logging.FileHandler):
+            return
+
+    #on fait le fichier qui enregistre tout
+    fichier_debug = logging.FileHandler("debug.log")
+    fichier_debug.setLevel(logging.DEBUG)
+
+    #on fait le fichier qui enregistre que les grosses erreurs
+    fichier_erreurs = logging.FileHandler("erreurs.log")
+    fichier_erreurs.setLevel(logging.ERROR)
+
+    #on choisit comment on affiche le texte
+    format_log = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s') #date - type de log - message
+    fichier_debug.setFormatter(format_log)
+    fichier_erreurs.setFormatter(format_log)
+
+    #on donne nos fichiers au logger
+    journal.addHandler(fichier_debug)
+    journal.addHandler(fichier_erreurs)
