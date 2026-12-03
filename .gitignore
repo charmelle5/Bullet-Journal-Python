@@ -1,4 +1,4 @@
-#pouéviter les fichier temporaire sur git
+#pouéviter les fichier temporaire sur
 
 __pycache__/
 .venv/
