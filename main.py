@@ -5,7 +5,7 @@ from bullet_journal.entrees import Evenement, Note, Tache
 from bullet_journal.exceptions import ErreurDansBulletJournal
 from bullet_journal.gestion_logs import configurer_logs
 from bullet_journal.journal import Journal
-from bullet_journal.migration_taches import migrer_fin_de_journee
+from bullet_journal.migrations_taches import migrer_fin_de_journee
 
 #on prepare les fichiers de logs
 configurer_logs()
@@ -24,3 +24,17 @@ mon_journal.ajouter_entree(revision)
 mon_journal.ajouter_entree(courses)
 mon_journal.ajouter_entree(rdv)
 mon_journal.ajouter_entree(idee)
+
+# on affiche le daily log du 1er decembre
+print(afficher_daily_log(mon_journal, jour1))
+
+# on termine la revision, les courses restent a faire
+revision.terminer()
+
+# fin de journee : les taches pas faites passent au lendemain
+migrer_fin_de_journee(mon_journal, jour1)
+
+print("--- Après la fin de journée ---")
+print(afficher_daily_log(mon_journal, jour1))
+print(afficher_daily_log(mon_journal, jour2))
+print(afficher_monthly_log(mon_journal, 2026, 12))
